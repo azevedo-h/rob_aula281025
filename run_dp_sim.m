@@ -12,8 +12,7 @@ p.I1 = (1/12)*p.m1*p.l1^2;  % barra homogênea em torno do CM
 p.I2 = (1/12)*p.m2*p.l2^2;
 p.g  = 9.81;
 
-PIDouCTC = 'PID'; % ou 'CTC'
-PIDouCTC = 'CTC';
+PIDouCTC = 'CTC'; % ou 'CTC'
 
 if PIDouCTC == 'PID'
     % -------- Controladores PID (um por junta)
@@ -28,8 +27,8 @@ if PIDouCTC == 'PID'
     
     % -------- Referências (exemplos)
     % posição fixa:
-    r1_fun = @(t) deg2rad(60);         % 20°
-    r2_fun = @(t) deg2rad(30);        % -10°
+    r1_fun = @(t) deg2rad(60);         % 60°
+    r2_fun = @(t) deg2rad(30);        % 30°
     % (exemplo alternativo: rampa/degrau/seno)
     % r1_fun = @(t) deg2rad(10)*(t>2);
     % r2_fun = @(t) deg2rad(5)*sin(0.5*t);
