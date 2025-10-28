@@ -12,9 +12,10 @@ p.I1 = (1/12)*p.m1*p.l1^2;  % barra homogênea em torno do CM
 p.I2 = (1/12)*p.m2*p.l2^2;
 p.g  = 9.81;
 
-PIDouCTC = false;
+PIDouCTC = 'PID'; % ou 'CTC'
+PIDouCTC = 'CTC';
 
-if PIDouCTC
+if PIDouCTC == 'PID'
     % -------- Controladores PID (um por junta)
     pid1 = PIDController('Kp', 80, 'Ki', 20, 'Kd', 5,  'N', 100, ...
                          'umin', -50, 'umax', 50, 'Kaw', 20, 'beta', 1);
@@ -37,7 +38,7 @@ if PIDouCTC
     opts_ctrl.gravcomp = false;  % true = PID + G(theta); false = só PID
     ufun = @(tt,xx) pid_ufun(tt, xx, pid1, pid2, r1_fun, r2_fun, p, opts_ctrl);
 
-else
+elseif PIDouCTC == 'CTC'
     % -------- Controlador de Torque Computado (PID na aceleração)
     ctc = ComputedTorqueController( ...
         'Kp', [120; 90], ...   % ajuste fino aqui
@@ -77,20 +78,20 @@ plot(t, rad2deg(theta1), 'LineWidth',1.5); hold on;
 plot(t, rad2deg(theta2), 'LineWidth',1.5);
 xlabel('t (s)'); ylabel('\theta (graus)'); grid on;
 legend('\theta_1','\theta_2','Location','best');
-title('Pêndulo duplo: ângulos');
+title(['Pêndulo duplo: ângulos. Controlador: ' PIDouCTC]);
 
 figure;
 plot(t, dtheta1, 'LineWidth',1.5); hold on;
 plot(t, dtheta2, 'LineWidth',1.5);
 xlabel('t (s)'); ylabel('\thetȧ (rad/s)'); grid on;
 legend('\thetȧ_1','\thetȧ_2','Location','best');
-title('Pêndulo duplo: velocidades angulares');
+title(['Pêndulo duplo: velocidades angulares. Controlador: ' PIDouCTC]);
 
 % -------- (Opcional) cheque de energia mecânica
 E = dp_energy(X, p);
 figure; plot(t, E, 'LineWidth',1.5); grid on;
 xlabel('t (s)'); ylabel('Energia mecânica (J)');
-title('Energia (sem torques → ~constante)');
+title(['Energia (sem torques → ~constante). Controlador: ' PIDouCTC]);
 
 
 % ------- animação
@@ -101,7 +102,7 @@ p.l2 = 1.0;
 
 % opções da animação
 opts = struct;
-opts.speed     = 1.0;           % 1 = tempo real
+opts.speed     = 5.0;           % 1 = tempo real
 opts.skip      = 1;             % desenha cada quadro
 opts.trail     = true;          % rastro da ponta
 opts.showCM    = true;          % mostra CMs (c=l/2)
@@ -110,4 +111,4 @@ opts.VideoFile = '';            % ex.: 'pendulo_duplo.mp4' para salvar
 opts.FrameRate = 30;
 
 % anima!
-animate_dp(t, X, p, opts);
+animate_dp(t, X, p, opts, PIDouCTC);

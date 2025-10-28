@@ -1,4 +1,4 @@
-function animate_dp(t, X, p, opts)
+function animate_dp(t, X, p, opts, PIDouCTC)
 % ANIMATE_DP - anima o pêndulo duplo planar
 % Convenção: theta1 da vertical; theta2 relativo ao prolongamento do elo 1.
 % Ângulo absoluto do elo 2 = theta1 + theta2.
@@ -15,7 +15,8 @@ function animate_dp(t, X, p, opts)
 %         .showGrid       (default = true)
 %         .VideoFile      (default = '')   % ex.: 'pendulo.mp4' para salvar vídeo
 %         .FrameRate      (default = 30)   % fps do vídeo
-%
+% 
+%   PIDouCTC: string simples para títulos da figura
 % Exemplo básico:
 %   animate_dp(t, X, struct('l1',1,'l2',1), struct('speed',1.0));
 
@@ -58,7 +59,7 @@ fig = figure('Color','w'); ax = axes('Parent',fig);
 axis(ax,'equal'); axis(ax,[xmin xmax ymin ymax]); hold(ax,'on');
 if opts.showGrid, grid(ax,'on'); else, grid(ax,'off'); end
 xlabel(ax,'x (m)'); ylabel(ax,'y (m)');
-title(ax,'Pêndulo duplo ( \theta_1 da vertical, \theta_2 relativo )');
+title(ax,['Pêndulo duplo ( \theta_1 da vertical, \theta_2 relativo ). Controlador: ' PIDouCTC]);
 
 % Elementos gráficos
 % Juntas e elos
